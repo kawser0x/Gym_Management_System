@@ -8,6 +8,10 @@ public class CommandInvoker {
         history.push(command); // Save to history stack
     }
 
+    public boolean canUndo() {
+        return !history.isEmpty();
+    }
+
     public void undoLastCommand() {
         if (!history.isEmpty()) {
             Command lastCommand = history.pop();

@@ -61,31 +61,25 @@ src/
 
 ## 🏃 How to Run
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/your-username/gym-management-system.git
-    ```
-2.  **Navigate to the directory:**
-    ```bash
-    cd gym-management-system
-    ```
-3.  **Compile the project:**
-    ```bash
-    javac gui/GymManagementGUI.java
-    ```
-4.  **Run the application:**
-    ```bash
-    java gui.GymManagementGUI
-    ```
+In IntelliJ IDEA, open the repository folder and run `GymManagementGUI.main()`.
+You can also launch from the repository root in PowerShell with a JDK installed.
+
+```powershell
+New-Item -ItemType Directory -Force out | Out-Null
+$sources = (Get-ChildItem -LiteralPath Final-Project/src -Filter '*.java').FullName
+javac -encoding UTF-8 -d out $sources
+java -cp "out;Final-Project/resources" GymManagementGUI
+```
 
 -----
 
 ## 📝 Usage Guide
 
-1.  **Registering a Member:** Enter the name, age, and ID. Select a plan from the dropdown.
-2.  **Adding Extras:** Check the "Personal Trainer" or "Locker" boxes to see the price update dynamically (Decorator Pattern).
-3.  **Undo:** If you make a mistake, click "Undo" to remove the most recently added member.
-4.  **View Members:** Click "Display All" to see the list organized by membership type (Strategy Pattern).
+1. Select **Register member** and enter a unique member ID, full name, and age.
+2. Open **Members** to search the directory by name or ID. Select a row to assign a plan to that member.
+3. Open **Memberships** to compare plans. Choose optional add-ons to see the total before activating a membership.
+4. Open **Reports** to view membership counts and members grouped by plan.
+5. Select **Undo registration** to remove the most recently registered member.
 
 ## 📄 License
 

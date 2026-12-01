@@ -14,6 +14,7 @@ public class Member {
 
     public String getId() { return id; }
     public String getName() { return name; }
+    public int getAge() { return age; }
 
     public void setActiveMembership(Membership membership) {
         this.activeMembership = membership;
