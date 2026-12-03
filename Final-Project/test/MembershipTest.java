@@ -24,4 +24,18 @@ class MembershipTest {
     void factoryReturnsNullForUnsupportedCode(int planCode) {
         assertNull(MembershipFactory.getMembership(planCode));
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "1, Monthly Basic + Personal Trainer, 80.0",
+            "2, VIP Platinum + Personal Trainer, 150.0"
+    })
+    void trainerUpdatesPlanNameAndPrice(int planCode, String name, double price) {
+        Membership basePlan = MembershipFactory.getMembership(planCode);
+        Membership plan = new PersonalTrainerDecorator(basePlan);
+
+        assertEquals(name, plan.getPlanName());
+        assertEquals(price, plan.getPrice(), 0.001);
+        assertEquals(basePlan.getDurationInDays(), plan.getDurationInDays());
+    }
 }
