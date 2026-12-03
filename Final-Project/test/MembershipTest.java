@@ -38,4 +38,18 @@ class MembershipTest {
         assertEquals(price, plan.getPrice(), 0.001);
         assertEquals(basePlan.getDurationInDays(), plan.getDurationInDays());
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "1, Monthly Basic + Locker Access, 60.0",
+            "2, VIP Platinum + Locker Access, 130.0"
+    })
+    void lockerUpdatesPlanNameAndPrice(int planCode, String name, double price) {
+        Membership basePlan = MembershipFactory.getMembership(planCode);
+        Membership plan = new LockerDecorator(basePlan);
+
+        assertEquals(name, plan.getPlanName());
+        assertEquals(price, plan.getPrice(), 0.001);
+        assertEquals(basePlan.getDurationInDays(), plan.getDurationInDays());
+    }
 }
