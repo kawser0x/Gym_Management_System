@@ -1,9 +1,13 @@
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 class MembershipTest {
     @ParameterizedTest
@@ -65,5 +69,15 @@ class MembershipTest {
         assertEquals(name, plan.getPlanName());
         assertEquals(price, plan.getPrice(), 0.001);
         assertEquals(basePlan.getDurationInDays(), plan.getDurationInDays());
+    }
+
+    @Test
+    void trainerUsesTheWrappedMembershipPrice() {
+        Membership basePlan = mock(Membership.class);
+        when(basePlan.getPrice()).thenReturn(75.0);
+        Membership plan = new PersonalTrainerDecorator(basePlan);
+
+        assertEquals(105.0, plan.getPrice(), 0.001);
+        verify(basePlan).getPrice();
     }
 }

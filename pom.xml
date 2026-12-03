@@ -26,6 +26,12 @@
             <version>1.14.0</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.24.0</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -36,6 +42,11 @@
                 <directory>Final-Project/resources</directory>
             </resource>
         </resources>
+        <testResources>
+            <testResource>
+                <directory>Final-Project/test-resources</directory>
+            </testResource>
+        </testResources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
