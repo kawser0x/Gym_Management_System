@@ -1,7 +1,9 @@
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class MembershipTest {
     @ParameterizedTest
@@ -15,5 +17,11 @@ class MembershipTest {
         assertEquals(name, plan.getPlanName());
         assertEquals(price, plan.getPrice(), 0.001);
         assertEquals(days, plan.getDurationInDays());
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 0, 3})
+    void factoryReturnsNullForUnsupportedCode(int planCode) {
+        assertNull(MembershipFactory.getMembership(planCode));
     }
 }
