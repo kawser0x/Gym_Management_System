@@ -18,5 +18,14 @@ class MemberTest {
     void newMemberHasNoActiveMembership() {
         assertNull(member.getActiveMembership());
     }
+
+    @Test
+    void settingMembershipStoresTheSelectedPlan() {
+        Membership plan = new MonthlyPlan();
+
+        member.setActiveMembership(plan);
+
+        assertSame(plan, member.getActiveMembership());
+    }
     
 }
