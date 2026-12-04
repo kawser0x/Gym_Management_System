@@ -2,7 +2,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class MemberBuilderTest {
+class MemberTest {
     private final Member member = new Member.Builder("M001", "kawser").setAge(23).build();
 
     @Test
