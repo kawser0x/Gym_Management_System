@@ -18,5 +18,23 @@ class MemberTest {
     void newMemberHasNoActiveMembership() {
         assertNull(member.getActiveMembership());
     }
+
+    @Test
+    void settingMembershipStoresTheSelectedPlan() {
+        Membership plan = new MonthlyPlan();
+
+        member.setActiveMembership(plan);
+
+        assertSame(plan, member.getActiveMembership());
+    }
     
+    @Test
+    void changingMembershipReplacesThePreviousPlan() {
+        member.setActiveMembership(new MonthlyPlan());
+        Membership newPlan = new VIPPlan();
+
+        member.setActiveMembership(newPlan);
+
+        assertSame(newPlan, member.getActiveMembership());
+    }
 }
