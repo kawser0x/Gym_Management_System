@@ -28,4 +28,13 @@ class MemberTest {
         assertSame(plan, member.getActiveMembership());
     }
     
+    @Test
+    void changingMembershipReplacesThePreviousPlan() {
+        member.setActiveMembership(new MonthlyPlan());
+        Membership newPlan = new VIPPlan();
+
+        member.setActiveMembership(newPlan);
+
+        assertSame(newPlan, member.getActiveMembership());
+    }
 }
