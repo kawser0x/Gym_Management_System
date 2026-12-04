@@ -9,5 +9,14 @@ class MemberTest {
     void builderPreservesMemberIdAndName() {
         assertEquals("M001", member.getId());
         assertEquals("kawser", member.getName());
+
+        assertEquals("M002", member.getId());
+        assertEquals("Tonmoy", member.getName());
     }
+
+    @Test
+    void newMemberHasNoActiveMembership() {
+        assertNull(member.getActiveMembership());
+    }
+    
 }
