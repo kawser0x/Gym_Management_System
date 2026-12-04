@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -29,6 +30,17 @@ class ConsoleOutputTest {
                 arguments(new VIPPlan(), "VIP Platinum"),
                 arguments(null, "None")
         );
+    }
+
+    @Test
+    void emptyReportShowsAnEmptyMessageForEveryGroup() {
+        MemberDisplayStrategy strategy = new GroupByPlanStrategy();
+
+        String report = captureOutput(() -> strategy.display(Collections.emptyList()));
+
+        assertTrue(report.contains(">>> Monthly Basic\n   (No members found)"), report);
+        assertTrue(report.contains(">>> VIP Platinum\n   (No members found)"), report);
+        assertTrue(report.contains(">>> None\n   (No members found)"), report);
     }
 
     private static String captureOutput(Runnable action) {
