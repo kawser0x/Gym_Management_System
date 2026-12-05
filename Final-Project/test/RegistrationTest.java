@@ -20,4 +20,15 @@ class RegistrationTest {
     void usesOneDatabase() {
         assertSame(database, GymDatabase.getInstance());
     }
+
+    @Test
+    void removesOneMember() {
+        database.addMember(first);
+        database.addMember(second);
+
+        database.removeMember(first);
+
+        assertFalse(database.getMembers().contains(first));
+        assertTrue(database.getMembers().contains(second));
+    }
 }
