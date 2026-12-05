@@ -30,4 +30,15 @@ class CommandMockitoTest {
         order.verify(database).addMember(member);
         order.verify(database).removeMember(member);
     }
+
+    @Test
+    void runsCommand() {
+        CommandInvoker invoker = new CommandInvoker();
+        Command command = mock(Command.class);
+
+        invoker.executeCommand(command);
+
+        verify(command).execute();
+        verify(command, never()).undo();
+    }
 }
