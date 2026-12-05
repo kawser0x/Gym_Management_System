@@ -41,4 +41,24 @@ class CommandMockitoTest {
         verify(command).execute();
         verify(command, never()).undo();
     }
+
+    @Test
+    void undoesLastCommandFirst() {
+        CommandInvoker invoker = new CommandInvoker();
+        Command first = mock(Command.class);
+        Command second = mock(Command.class);
+        invoker.executeCommand(first);
+        invoker.executeCommand(second);
+
+        invoker.undoLastCommand();
+        invoker.undoLastCommand();
+        invoker.undoLastCommand(); // The history is now empty.
+
+        InOrder order = inOrder(first, second);
+        order.verify(first).execute();
+        order.verify(second).execute();
+        order.verify(second).undo();
+        order.verify(first).undo();
+        order.verifyNoMoreInteractions();
+    }
 }
