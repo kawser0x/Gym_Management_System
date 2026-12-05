@@ -1,6 +1,11 @@
 import org.junit.jupiter.api.Test;
+import org.mockito.InOrder;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
@@ -60,5 +65,20 @@ class CommandMockitoTest {
         order.verify(second).undo();
         order.verify(first).undo();
         order.verifyNoMoreInteractions();
+    }
+
+    @Test
+    void skipsFailedCommandOnUndo() {
+        CommandInvoker invoker = new CommandInvoker();
+        Command successful = mock(Command.class);
+        Command failing = mock(Command.class);
+        doThrow(new IllegalStateException("Registration failed")).when(failing).execute();
+        invoker.executeCommand(successful);
+
+        assertThrows(IllegalStateException.class, () -> invoker.executeCommand(failing));
+        invoker.undoLastCommand();
+
+        verify(successful).undo();
+        verify(failing, never()).undo();
     }
 }
