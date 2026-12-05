@@ -31,4 +31,16 @@ class RegistrationTest {
         assertFalse(database.getMembers().contains(first));
         assertTrue(database.getMembers().contains(second));
     }
+
+    @Test
+    void undoRemovesRegistration() {
+        CommandInvoker invoker = new CommandInvoker();
+        Command register = new RegisterMemberCommand(first, database);
+
+        invoker.executeCommand(register);
+        assertTrue(database.getMembers().contains(first));
+
+        invoker.undoLastCommand();
+        assertFalse(database.getMembers().contains(first));
+    }
 }
