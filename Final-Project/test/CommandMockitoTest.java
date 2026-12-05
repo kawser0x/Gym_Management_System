@@ -16,4 +16,18 @@ class CommandMockitoTest {
 
         verify(database).addMember(member);
     }
+
+    @Test
+    void undoRemovesMember() {
+        GymDatabase database = mock(GymDatabase.class);
+        Member member = new Member.Builder("C002", "Rahim").build();
+        Command command = new RegisterMemberCommand(member, database);
+
+        command.execute();
+        command.undo();
+
+        InOrder order = inOrder(database);
+        order.verify(database).addMember(member);
+        order.verify(database).removeMember(member);
+    }
 }
