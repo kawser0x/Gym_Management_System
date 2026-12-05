@@ -54,4 +54,30 @@ class ConsoleOutputTest {
         }
         return output.toString().replace("\r\n", "\n");
     }
+
+    @Test
+    void countsMembersAndPlans() {
+        GymDatabase database = GymDatabase.getInstance();
+        List<Member> members = database.getMembers();
+        int totalBefore = members.size();
+        long activeBefore = members.stream()
+                .filter(member -> member.getActiveMembership() != null)
+                .count();
+        Member active = new Member.Builder("S001", "Amina").build();
+        Member withoutPlan = new Member.Builder("S002", "Rahim").build();
+        active.setActiveMembership(new MonthlyPlan());
+
+        try {
+            database.addMember(active);
+            database.addMember(withoutPlan);
+
+            String stats = captureOutput(database::showStats);
+
+            assertTrue(stats.contains("Total Members Registered: " + (totalBefore + 2) + "\n"), stats);
+            assertTrue(stats.contains("Active Memberships: " + (activeBefore + 1) + "\n"), stats);
+        } finally {
+            database.removeMember(active);
+            database.removeMember(withoutPlan);
+        }
+    }
 }
