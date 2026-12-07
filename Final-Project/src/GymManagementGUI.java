@@ -372,31 +372,38 @@ public class GymManagementGUI extends JFrame {
         form.addField("Full name", nameField);
         form.addField("Age", ageField);
         form.open(() -> {
-            String id = idField.getText().trim();
-            String name = nameField.getText().trim();
-            if (id.isEmpty() || name.isEmpty()) {
-                form.error("Enter a member ID and full name.");
-                return;
-            }
-            if (database.getMembers().stream().anyMatch(member -> member.getId().equals(id))) {
-                form.error("This member ID is already registered.");
-                return;
-            }
-            int age;
+            Member member;
             try {
-                age = Integer.parseInt(ageField.getText().trim());
-                if (age < 1) {
-                    throw new NumberFormatException("Age must be positive");
-                }
-            } catch (NumberFormatException exception) {
-                form.error("Enter a positive whole number for age.");
+                member = registration(idField.getText(), nameField.getText(), ageField.getText(), database.getMembers());
+            } catch (IllegalArgumentException exception) {
+                form.error(exception.getMessage());
                 return;
             }
-            Member member = new Member.Builder(id, name).setAge(age).build();
             invoker.executeCommand(new RegisterMemberCommand(member, database));
             undo.setEnabled(invoker.canUndo());
             form.dispose();
         });
+    }
+
+    static Member registration(String idText, String nameText, String ageText, List<Member> members) {
+        String id = idText.trim();
+        String name = nameText.trim();
+        if (id.isEmpty() || name.isEmpty()) {
+            throw new IllegalArgumentException("Enter a member ID and full name.");
+        }
+        if (members.stream().anyMatch(member -> member.getId().equals(id))) {
+            throw new IllegalArgumentException("This member ID is already registered.");
+        }
+        int age;
+        try {
+            age = Integer.parseInt(ageText.trim());
+            if (age < 1) {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException exception) {
+            throw new IllegalArgumentException("Enter a positive whole number for age.", exception);
+        }
+        return new Member.Builder(id, name).setAge(age).build();
     }
 
     private void assignMembership(Member selected, int initialPlan) {
