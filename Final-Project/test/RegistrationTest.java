@@ -55,4 +55,11 @@ class RegistrationTest {
         assertFalse(database.getMembers().contains(second));
         assertTrue(database.getMembers().contains(first));
     }
+
+    @Test
+    void addsMember() {
+        database.addMember(first);
+
+        assertTrue(database.getMembers().contains(first));
+    }
 }
